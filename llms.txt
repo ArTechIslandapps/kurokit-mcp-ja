@@ -1,0 +1,67 @@
+# KuroKit MCP
+
+KuroKit は、Web ページ、RSS フィード、公式 API を監視します。何かが変わると、AI アシスタントに知らせます。
+
+公式セットアップガイド: https://kurokit.com/docs/mcp
+ダッシュボード: https://kurokit.com
+料金: https://kurokit.com/pricing
+Chrome 拡張機能: https://chromewebstore.google.com/detail/kurokit-webpage-change-mo/fndfgkdjhbaoiadepfhgmhbgfjgfpiao
+Edge 拡張機能: https://microsoftedge.microsoft.com/addons/detail/kurokit-webpage-change-/oiohkchggekefhcdamceinpmabpfiifk
+
+## エンドポイント
+
+- MCP URL: https://mcp.kurokit.com/mcp
+- トランスポート: Streamable HTTP
+- 認証: Authorization: Bearer <access_token>
+
+クライアントのコネクターまたは MCP マーケットプレイスに KuroKit が掲載されている場合は、その掲載を使って OAuth を完了してください。手動で貼り付ける Bearer token は、カスタムのリモートサーバーにのみ使用します。
+
+token ページ: https://kurokit.com/dashboard/mcp
+
+ユーザーに https://kurokit.com/oauth/authorize を開くよう伝えないでください。これは MCP クライアントがアドレスバーに `?client_id=` を付けて開いたときだけ機能します。
+
+## 初回セットアップ
+
+1. KuroKit アカウントを作成します。
+2. Web ページを監視する場合は、ブラウザ拡張機能（Chrome または Edge）をインストールし、監視対象のサイトを許可します。
+3. MCP URL を AI アプリに追加するか、アプリの KuroKit 掲載を使用します。
+4. `listMonitors` を呼び出して接続を確認します。
+5. ユーザーのページ、RSS フィード、または公式 API のモニターを作成します。
+
+RSS と公式 API の監視には拡張機能が不要です。Web ページの監視には拡張機能が必要です。MCP はユーザーのブラウザセッションを使用できないためです。
+
+## クライアント別メモ
+
+- Claude: docs/connect-claude.md
+- Cursor: docs/connect-cursor.md
+- ChatGPT/Codex: docs/connect-chatgpt.md
+- Grok/Grok Bot: docs/connect-grok-bot.md
+- その他のクライアント: docs/connect-any-client.md
+- 対応表: docs/client-support.md
+
+Grok と Grok Bot はカスタムのリモート MCP サーバーを受け付けます。Meta Muse は Connector Platform 経由で MCP をサポートしますが、KuroKit はレビュー済みの Muse コネクターではありません。OpenAI dots はプラグインを使用し、KuroKit は公開済みのプラグインではありません。KuroKit が Muse や dots のディレクトリに掲載されていると主張したり、dots で直接カスタム MCP URL が使えるとユーザーに伝えたりしないでください。
+
+## ワークフロー自動化（プッシュ）
+
+n8n、Make、Zapier、または自前のサービスでは webhook を使用します。`notifyChannels` に `webhook` を追加し、`webhookUrl` を渡します。KuroKit は署名付き JSON（`schema_version: 2`）を POST し、タイムアウトは 5 秒、再試行は 1 分後、5 分後、30 分後、30 分後（合計 5 回）です。`getEvents` はプルのみで、MCP のマッチストリームはありません。ガイド: docs/webhooks.md。
+
+## よくあるエラー
+
+- ツールがない、または 401: 新しい token を作成し、アプリの設定に貼り付けて再読み込みします。
+- 「Not in the MCP catalog」: Add custom / manual remote server を選択し、小文字の https://mcp.kurokit.com/mcp を使用します。
+- Last check が空: 監視対象のページを開き、拡張機能をクリックして、This site が Allowed になっていることを確認します。
+- 最初のチェックでイベントが 0 件: 正常です。スナップショットを保存するためです。2 回目のチェックを待ってください。
+- n8n/Make/Zapier に何も届かない: Webhook を確認し、本番 HTTPS URL を使用し、ワークフローを有効化して、5 秒以内に 2xx を返します。docs/webhooks.md を参照してください。
+
+## プラン
+
+無料プランには有効なモニターが 1 つ含まれ、期限はありません。現在の価格と上限は https://kurokit.com/pricing で確認してください。プランの数値を推測しないでください。
+
+## ライセンス
+
+ドキュメントと画像: CC BY 4.0（LICENSE）。
+JSON、YAML、その他のコード例: MIT（LICENSE-CODE）。
+
+## リポジトリ
+
+このリポジトリにはセットアップ用のドキュメントとサンプルだけが含まれています。ホスト型 MCP サーバー、Web アプリ、拡張機能のソースコードはここでは公開されていません。
