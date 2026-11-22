@@ -46,7 +46,7 @@ token は https://kurokit.com/dashboard/mcp で作成します。アプリの MC
 - [Grok / Grok Bot](docs/connect-grok-bot.md)
 - [その他の MCP クライアント](docs/connect-any-client.md)
 
-Meta Muse と OpenAI dots は独自のコネクターまたはプラグインディレクトリを使用しています。KuroKit はまだそこに掲載されていません。これらのアプリのセットアップ方法を案内する前に、[クライアント対応表](docs/client-support.md) を確認してください。
+Meta Muse は、チャットで「connect this mcp server: https://mcp.kurokit.com/mcp」と指示するだけで接続できます（実測済み）。OpenAI dots はプラグインを使用し、カスタム MCP URL の手順が公開されていません（KuroKit は公開済みプラグインではありません）。[クライアント対応表](docs/client-support.md) を確認してください。
 
 ## 変更をワークフローに送る
 

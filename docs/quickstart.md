@@ -60,7 +60,7 @@ token は AI アプリの MCP 設定に貼り付け、チャットには貼り�
 
 アプリによっては、これを「Add custom」「Add remote server」「Manual configuration」と呼びます。アプリが設定ファイルを要求する場合は、[examples](../examples/) の JSON または YAML のサンプルを使用してください。
 
-Grok と Grok Bot はカスタムのリモート MCP サーバーを受け付けます。詳しくは [Grok / Grok Bot](connect-grok-bot.md) を参照してください。Meta Muse と OpenAI dots は独自のコネクターまたはプラグインディレクトリを使用しており、KuroKit はまだそこに掲載されていません。[クライアント対応表](client-support.md) を確認してください。
+Grok と Grok Bot はカスタムのリモート MCP サーバーを受け付けます。詳しくは [Grok / Grok Bot](connect-grok-bot.md) を参照してください。Meta Muse は、チャットで「connect this mcp server: https://mcp.kurokit.com/mcp」と指示するだけで接続できます。OpenAI dots はプラグインを使用し、KuroKit はまだ掲載されていません。[クライアント対応表](client-support.md) を確認してください。
 
 `https://kurokit.com/oauth/authorize` を単独で開かないでください。これは MCP アプリがアドレスバーに `?client_id=` を付けて開いたときだけ機能します。
 

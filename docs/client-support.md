@@ -10,17 +10,15 @@ KuroKit は 1 つのホスト型リモート MCP エンドポイントを公開�
 | Cursor | MCP マーケットプレイスまたはカスタムのリモート MCP | 直接セットアップを使用 | [Cursor](connect-cursor.md) |
 | ChatGPT / Codex | 利用可能な場合はコネクターまたはカスタムのリモート MCP | 直接セットアップを使用 | [ChatGPT / Codex](connect-chatgpt.md) |
 | Grok / Grok Bot | カスタムのリモート MCP コネクター | Grok と Grok Bot でサポート。KuroKit は Grok のカタログにないため、カスタムサーバーとして追加 | [Grok / Grok Bot](connect-grok-bot.md) |
-| Meta Muse | Muse Connector Platform 経由の MCP コネクター。承認されたコネクターは Settings > Connectors に表示される | KuroKit はレビュー済みの Muse コネクターではなく、セルフサービスで使える MCP URL の手順も公開されていない | 下記の Muse に関する注記を参照 |
+| Meta Muse | Muse Connector Platform 経由の MCP コネクター、またはチャットで「connect this mcp server: <URL>」と直接指示 | 直接 MCP URL で接続可能（実測済み） | 下記の Muse に関する注記を参照 |
 | OpenAI dots | ChatGPT アカウントにインストールされるプラグイン。プラグインは MCP サーバーを含められる | KuroKit は公開済みのプラグインではなく、dots にはカスタム MCP URL の手順が公開されていない | 下記の dots に関する注記を参照 |
 | その他の MCP クライアント | カスタムのリモート MCP | エンドポイントと OAuth または token を使用 | [任意の MCP クライアント](connect-any-client.md) |
 
 ## Meta Muse
 
-Meta は Muse 向けの MCP コネクターを文書化していますが、公開コネクターは Muse Connector Platform のレビュー手順を経由します。承認されたコネクターは、Muse の **Settings > Connectors** で見つけられます。
+Meta Muse は、チャットで「connect this mcp server: https://mcp.kurokit.com/mcp」と指示するだけで接続できます（実測済み）。追加のセットアップは不要です。
 
-Muse では、サービスが一覧にない場合に Custom Connector を作成することもできます。Meta はカスタムコネクターをレビューしないと説明しており、その手順では単純な MCP URL ではなく API 情報を求められる場合があります。URL を貼り付けるだけで十分だと決めつけたり、KuroKit の token を Muse のチャットに貼り付けたりしないでください。
-
-現時点で KuroKit はレビュー済みの Muse コネクターではありません。KuroKit が利用可能になるか、Meta がセルフサービスで使えるカスタム MCP の手順を公開するまでは、別のクライアントを使用してください。
+Muse Connector Platform のディレクトリは、**Settings > Connectors** で KuroKit を発見できるようにするための別経路であり、直接接続には不要です。KuroKit の token を Muse のチャットに貼り付けないでください。
 
 出典:
 

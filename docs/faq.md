@@ -14,7 +14,7 @@ KuroKit は Web ページ、RSS フィード、公式 API を監視し、設定�
 
 ## どの AI アプリを接続できますか？
 
-Claude、Cursor、ChatGPT/Codex、Grok/Grok Bot は直接 MCP で設定できます。Meta Muse と OpenAI dots は独自のコネクターまたはプラグインディレクトリを使用しており、KuroKit はまだそこに掲載されていません。[クライアント対応表](client-support.md) を参照してください。
+Claude、Cursor、ChatGPT/Codex、Grok/Grok Bot、Meta Muse は直接 MCP で設定できます（Meta Muse はチャットで「connect this mcp server: https://mcp.kurokit.com/mcp」と指示）。OpenAI dots はプラグインを使用し、KuroKit はまだ掲載されていません。[クライアント対応表](client-support.md) を参照してください。
 
 ## ブラウザ拡張機能は必要ですか？
 

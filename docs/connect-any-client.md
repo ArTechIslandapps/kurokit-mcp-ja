@@ -1,6 +1,6 @@
 # 任意の MCP クライアントに接続する
 
-使用しているアプリが Claude、Cursor、ChatGPT/Codex、Grok/Grok Bot ではない場合、または KuroKit がアプリのコネクターストアにない場合は、このページを使用してください。Meta Muse と OpenAI dots については、まず [クライアント対応表](client-support.md) を確認してください。これらのアプリは独自のコネクターまたはプラグインディレクトリを使用しています。
+使用しているアプリが Claude、Cursor、ChatGPT/Codex、Grok/Grok Bot、Meta Muse ではない場合、または KuroKit がアプリのコネクターストアにない場合は、このページを使用してください。Meta Muse は、チャットで「connect this mcp server: https://mcp.kurokit.com/mcp」と指示するだけで接続できます。OpenAI dots については、まず [クライアント対応表](client-support.md) を確認してください。dots はインストール済みのプラグインを使用し、カスタム MCP URL がありません。
 
 ## 1. まずアプリのストアを確認する
 

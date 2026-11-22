@@ -16,7 +16,7 @@ token はチャットに貼り付けないでください。
 
 ## 使用しているアプリが Meta Muse または OpenAI dots の場合
 
-これらのアプリは、汎用的なカスタム MCP URL の手順を公開していません。Muse のコネクターは Muse Connector Platform を経由し、dots はインストール済みのプラグインを使用します。KuroKit はどちらのディレクトリにもまだ掲載されていません。代わりに Claude、Cursor、ChatGPT/Codex、Grok/Grok Bot、または KuroKit ダッシュボードを使用してください。[クライアント対応表](client-support.md) を参照してください。
+Meta Muse は、チャットで「connect this mcp server: https://mcp.kurokit.com/mcp」と指示するだけで接続できます（実測済み）。OpenAI dots はインストール済みのプラグインを使用し、カスタム MCP URL の手順が公開されていません（KuroKit は公開済みプラグインではありません）。代わりに Claude、Cursor、ChatGPT/Codex、Grok/Grok Bot、または Meta Muse を使用してください。[クライアント対応表](client-support.md) を参照してください。
 
 ## アプリに「not in the MCP catalog」と表示される
 

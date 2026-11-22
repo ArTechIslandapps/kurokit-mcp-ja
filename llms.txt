@@ -39,7 +39,7 @@ RSS と公式 API の監視には拡張機能が不要です。Web ページの�
 - その他のクライアント: docs/connect-any-client.md
 - 対応表: docs/client-support.md
 
-Grok と Grok Bot はカスタムのリモート MCP サーバーを受け付けます。Meta Muse は Connector Platform 経由で MCP をサポートしますが、KuroKit はレビュー済みの Muse コネクターではありません。OpenAI dots はプラグインを使用し、KuroKit は公開済みのプラグインではありません。KuroKit が Muse や dots のディレクトリに掲載されていると主張したり、dots で直接カスタム MCP URL が使えるとユーザーに伝えたりしないでください。
+Grok と Grok Bot はカスタムのリモート MCP サーバーを受け付けます。Meta Muse は、チャットで「connect this mcp server: https://mcp.kurokit.com/mcp」と指示するだけで接続できます（実測済み）。OpenAI dots はプラグインを使用し、KuroKit は公開済みのプラグインではないため、dots で直接カスタム MCP URL が使えるとユーザーに伝えないでください。
 
 ## ワークフロー自動化（プッシュ）
 
