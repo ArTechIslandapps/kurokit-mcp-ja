@@ -39,6 +39,7 @@ KuroKit は、検索結果・マーケットプレイス・投稿フィードな
 - `notifyOn` は既定で `any_move` です。大きなリストでノイズを減らしたい場合は `move_by` と `moveThreshold` を使います。
 - Dashboard のピッカーは一覧内の任意の項目をクリックするとリストを自動で見つけます。MCP ではリストコンテナを指す selector を渡すか、`requestSelectorPick` を使います。
 - `requestSelectorPick` を使った場合、返された `pickMode` を `createMonitor.pickMode` に渡し、Dashboard のルールロックを実際に選んだモードに合わせます。
+- Rank では `getSelectorPickResult` が `sequenceAnchor`（クリックした項目）と `sequenceItems`（リストプレビュー）を返します。`sequenceConfig.target` の選択に使います。
 - JS・ログイン・ボット対策のあるページでは `renderMode: "live_tab"` を使います。
 
 複数キーワード / 複数地域の SEO ランキング、キーワード調査、被リンク、サイト監査には SEO ツールを組み合わせてください。
