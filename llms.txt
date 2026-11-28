@@ -30,6 +30,17 @@ token ページ: https://kurokit.com/dashboard/mcp
 
 RSS と公式 API の監視には拡張機能が不要です。Web ページの監視には拡張機能が必要です。MCP はユーザーのブラウザセッションを使用できないためです。
 
+## ランキング / リスト位置（Beta）
+
+KuroKit は、検索結果・マーケットプレイス・投稿フィードなどの繰り返しリストで、対象の表示位置を監視できます。`watchMode: "sequence"` と `sequenceConfig.target`（キーワード、URL、ドメイン、項目名 / ID）を使います。
+
+- 最初のチェックはベースラインです。以降の位置変化を通知できます。
+- 表示位置には広告が含まれます。`topN` は既定 20（最大 100）。
+- Dashboard のピッカーは一覧内の任意の項目をクリックするとリストを自動で見つけます。MCP ではリストコンテナを指す selector を渡すか、`requestSelectorPick` を使います。
+- JS・ログイン・ボット対策のあるページでは `renderMode: "live_tab"` を使います。
+
+複数キーワード / 複数地域の SEO ランキング、キーワード調査、被リンク、サイト監査には SEO ツールを組み合わせてください。
+
 ## クライアント別メモ
 
 - Claude: docs/connect-claude.md
