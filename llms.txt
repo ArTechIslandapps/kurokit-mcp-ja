@@ -44,6 +44,19 @@ KuroKit は、検索結果・マーケットプレイス・投稿フィードな
 
 複数キーワード / 複数地域の SEO ランキング、キーワード調査、被リンク、サイト監査には SEO ツールを組み合わせてください。
 
+## ウォッチリスト（リサーチ）
+
+ウォッチリストは、企業・トピック・製品・人物などの単位でモニターをまとめるリサーチ用コレクションです。多対多で、1 つのモニターを複数のウォッチリストに入れられます。
+
+- ウォッチリストは通知グループではありません。配信は groupNo（1〜5）とモニターごとのチャンネルで管理します。
+- ツール: listWatchlists、createWatchlist、updateWatchlist、setWatchlistMonitors。
+- トピックのタイムラインは getEvents({ watchlistId }) で取得します。
+- updateWatchlist({ markReviewed: true }) で last_reviewed_at を更新すると、それ以降のイベントが New になります。
+- Dashboard の手動ブリーフは MCP ツールではなく、通知も送りません。要約は getEvents を自モデルで処理してください。
+- 追加できるのは稼働中のモニターのみです。保存済みモニターは先に復元してください。
+
+ガイド: https://kurokit.com/answers/organize-monitors-into-watchlists
+
 ## クライアント別メモ
 
 - Claude: docs/connect-claude.md
