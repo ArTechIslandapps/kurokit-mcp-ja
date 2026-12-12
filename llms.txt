@@ -49,13 +49,38 @@ KuroKit は、検索結果・マーケットプレイス・投稿フィードな
 ウォッチリストは、企業・トピック・製品・人物などの単位でモニターをまとめるリサーチ用コレクションです。多対多で、1 つのモニターを複数のウォッチリストに入れられます。
 
 - ウォッチリストは通知グループではありません。配信は groupNo（1〜5）とモニターごとのチャンネルで管理します。
-- ツール: listWatchlists、createWatchlist、updateWatchlist、setWatchlistMonitors。
+- ツール: listWatchlists、createWatchlist、updateWatchlist、setWatchlistMonitors、createTopic、getTopicSummary。
+- createTopic はトピックのウォッチリストと各ソースのモニターを一度に作成します。getTopicSummary はトピックのメタデータ、稼働中モニターのヘルス、保存/下書きメンバー、最近のイベント、ステータス件数、keywordCounts の合計を返します。
 - トピックのタイムラインは getEvents({ watchlistId }) で取得します。
 - updateWatchlist({ markReviewed: true }) で last_reviewed_at を更新すると、それ以降のイベントが New になります。
 - Dashboard の手動ブリーフは MCP ツールではなく、通知も送りません。要約は getEvents を自モデルで処理してください。
 - 追加できるのは稼働中のモニターのみです。保存済みモニターは先に復元してください。
 
 ガイド: https://kurokit.com/answers/organize-monitors-into-watchlists
+
+## トピック（Topic）
+
+トピックは、複数ソースから topic ウォッチリストと各ソースのモニターを作るガイド付きフローです。新しいデータプリミティブではなく、実体はウォッチリストとモニターです。
+
+- Dashboard: https://kurokit.com/dashboard/new/topic
+- MCP: createTopic はトピックのウォッチリストとモニターを一度に作成します。getTopicSummary はトピックのメタデータ、稼働中モニターのヘルス、保存/下書きメンバー、最近のイベント、ステータス件数、keywordCounts の合計を返します。
+- 共通のトピック条件: 名前、説明、キーワード、除外キーワード、keywordMatch。
+- 各ソースは 1 つのモニターになります。Free/Lite の live/saved 上限が適用されます。overLimitMode: "draft" は余剰ソースを Saved に保存し、下書きは復元するまで実行されません。
+- トピック自体は通知を送りません。トピック単位の digest や定期的な自動ブリーフもありません。配信は各モニターと通知グループのままです。
+- トピックを削除してもウォッチリストだけが削除され、モニターは残ります。
+- 保存/下書きモニターは復元するまでトピックのタイムラインに含まれません。
+- 公開共有リンク、トピック横断分析、重複排除、カバレッジスコアはありません。
+
+## 能力の境界
+
+KuroKit はユーザーが設定したページ、RSS、API を監視します。ウェブ全体のクローラーやソース探索エンジンではありません。
+
+- ネットワーク全体のソーシャルリスニングではありません。指定した公開ページ、RSS、ブラウザ拡張経由のログインページは監視できますが、firehose、感情分析、share of voice、reach、インフルエンサーランキング、協調行動検出は提供しません。
+- 感情、share of voice、reach、インフルエンサー分析は、KuroKit イベントを外部 LLM、agent、BI、ソーシャルリスニングツールに渡して行えます。これは外部の拡張フローであり、ネイティブ分析ではありません。
+- ログインページの監視には拡張機能、権限、有効な session が必要です。MFA、cookie の期限切れ、サイト規約、bot 対策で中断することがあります。プライベートコミュニティの firehose ではありません。
+- Rank / list position は単一 SERP またはリストの Beta です。複数キーワード・複数地域の SEO rank tracker ではなく、被リンク、キーワード調査、サイト監査も提供しません。
+- KuroKit は変更イベントと diff を保存し、完全な HTML スナップショットは保存しません。
+- プラン上限、MCP 呼び出し枠、AI/action クォータはライブ値です。listPlans と getAccount を使い、価格や上限をハードコードしないでください。
 
 ## クライアント別メモ
 
