@@ -24,7 +24,7 @@ KuroKit のために Web ページを開くのが拡張機能です。すでに�
 
 ## 無料プランに期限はありますか？
 
-いいえ。無料プランには有効なモニターが 1 つ含まれます。現在の上限は https://kurokit.com/pricing を参照してください。
+いいえ。無料プランの上限はライブ値です。https://kurokit.com/pricing または listPlans/getAccount で確認してください。
 
 ## ログインが必要なページを監視できますか？
 
