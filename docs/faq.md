@@ -52,6 +52,14 @@ MCP の `getEvents` はプルのみで、チャネルの選択は不要です。
 
 https://kurokit.com/dashboard を開いてください。アシスタントに `listMonitors` を呼び出してもらうこともできます。
 
+## ページのレイアウトが変わった場合はどうなりますか？
+
+KuroKit はモニターのルールで検証したうえで、一意に一致した監視領域を再定位しようと試みることがあります。同じ候補が連続 2 回のチェックで確認された場合のみ新しい selector を採用し、採用時は baseline をサイレントに再作成し、コンテンツ通知を送らない「自動修復」イベントを記録します。検証に失敗するか候補が曖昧な場合は通常の selector failed フローに戻り、監視領域の再選択を求めます。`visual://` selector は自動修復されません。
+
+## KuroKit はパスワードや cookie をサーバーへ送信しますか？
+
+Web ページのチェックでは送信しません。拡張機能はブラウザ既存の session を使用し、サイトのパスワードや session cookie を KuroKit へ送りません。監視対象領域の HTML/テキストとチェック用 metadata は KuroKit へ送信します。RSS、official API、custom JSON（`user_api`）は KuroKit サーバーが取得します。`user_api` のリクエスト資格情報はサーバー側の service-role 専用テーブルに保存されます（at-rest のカラム暗号化は未適用）。AI フィルタを有効にするか手動ブリーフを生成すると、関連する変更テキスト/diff と条件が KuroKit 設定の AI プロバイダーへ送信されます。数値チェックと同義語 AI をオフにしたキーワードチェックは LLM を呼びません。
+
 ## サポートはどこで受けられますか？
 
 - セットアップガイド: https://kurokit.com/docs/mcp

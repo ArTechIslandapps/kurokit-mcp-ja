@@ -97,7 +97,7 @@ https://kurokit.com/dashboard/mcp で新しい token を作成し、アプリの
 - パスワード、token、カード番号を AI チャットに貼り付けないでください。
 - token の作成と失効は https://kurokit.com/dashboard/mcp で行います。
 - 支払いの承認は KuroKit または Stripe のページでのみ行ってください。
-- 脆弱性の報告については [SECURITY.md](SECURITY.md) を参照してください。
+- データフロー/資格情報の詳細と脆弱性の報告については [SECURITY.md](SECURITY.md) を参照してください。
 
 ## ドキュメント
 
