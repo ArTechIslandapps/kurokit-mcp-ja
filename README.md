@@ -62,6 +62,16 @@ MCP の `getEvents` はプルのみで、チャネルの選択は不要です。
 
 無料プランは期限がありません。現在の上限は https://kurokit.com/pricing を参照してください。
 
+### ページのレイアウトが変わった場合
+
+KuroKit は高信頼の selector レスキューを試みることがあります。拡張機能が一意な選択時のテキストアンカー、または壊れやすい selector を緩和した候補を探し、有効な全モニターのルールで検証します。同じ候補が連続 2 回のチェックで確認された場合のみ受け入れ、新しい selector を保存して baseline をサイレントに再作成し、通知を送らない「自動修復」イベントを記録します。拒否または曖昧な候補は通常の selector failed フローに戻り、監視領域の再選択を求めます。`visual://` selector は自動修復されません。
+
+### データフローとプライバシー
+
+Web ページ（`css_scrape`）のチェックは、拡張機能によってユーザーのブラウザ内で実行され、ブラウザ既存の session を使用します。パスワードとサイトの session cookie はブラウザ内に留まり、KuroKit には送信されません。監視対象領域の HTML/テキストとチェック用 metadata は KuroKit に送信されます。RSS、official API、custom JSON は KuroKit のサーバーが取得し、custom JSON（`user_api`）のリクエスト資格情報はサーバー側の service-role 専用テーブルに保存されます（at-rest カラム暗号化は未適用）。ページチェックにはブラウザの起動、拡張機能の接続、サイトの Allow が必要で、KuroKit がページチェックを黙ってサーバー取得へ切り替えることはありません。AI フィルタと手動ブリーフは、関連する変更テキスト/diff と条件を KuroKit 設定の AI プロバイダーへ送信することがあります。詳しくは [SECURITY.md](SECURITY.md) を参照してください。
+
+Topic は、トピック watchlist と各ソース 1 つのモニターを作成するガイド付きの複数ソースフローです。関連する MCP ツールには `createTopic`、`getTopicSummary`、`listWatchlists`、`getEvents({ watchlistId })` があります。Topic レベルの通知やスケジュールされたダイジェストは追加しません。
+
 ## サンプル
 
 [examples](examples/) フォルダーには、フォールバック用のカスタムサーバー設定があります:
