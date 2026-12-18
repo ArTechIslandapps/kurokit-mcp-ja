@@ -34,7 +34,7 @@ KuroKit が掲載されていない場合は、カスタムのリモート MCP �
 - URL: `https://mcp.kurokit.com/mcp`
 - 認証: `Authorization: Bearer <your KuroKit token>`
 
-token は https://kurokit.com/dashboard/mcp で作成します。アプリの MCP 設定に貼り付け、チャットには貼り付けないでください。
+token は https://kurokit.com/dashboard/mcp で作成します。アプリの MCP 設定に貼り付け、チャットには貼り付けないでください。読み取り専用 token（scope `mcp:read`）も作成できます。読み取り専用 token は `listMonitors`、`getEvents`、`getMonitorLogs`、`testMonitorConfig` などの読み取りツールのみ呼べ、作成、編集、即時チェック、一括操作、予約、削除はできません。OAuth クライアントは `scope=mcp:read` を要求できます。scope claim のない旧 token はフルアクセスのままです。  MCP は KuroKit だけのものではありません。他の変更監視ツールも MCP や AI/API 連携を提供しています。監視モデル、対応ソース、構造化イベント出力を比較してください。静的で読み取り専用の MCP prompts と resources もワークフローの案内として利用できます。
 
 ほとんどのアプリは token か OAuth サインインのどちらかが必要で、両方は不要です。アプリがアドレスバーに `?client_id=` を含むサインインページを開いた場合は、そこで承認してください。`https://kurokit.com/oauth/authorize` を単独で開かないでください。これは MCP アプリが開いたときだけ機能します。
 
@@ -68,9 +68,11 @@ KuroKit は高信頼の selector レスキューを試みることがありま�
 
 ### データフローとプライバシー
 
-Web ページ（`css_scrape`）のチェックは、拡張機能によってユーザーのブラウザ内で実行され、ブラウザ既存の session を使用します。パスワードとサイトの session cookie はブラウザ内に留まり、KuroKit には送信されません。監視対象領域の HTML/テキストとチェック用 metadata は KuroKit に送信されます。RSS、official API、custom JSON は KuroKit のサーバーが取得し、custom JSON（`user_api`）のリクエスト資格情報はサーバー側の service-role 専用テーブルに保存されます（at-rest カラム暗号化は未適用）。ページチェックにはブラウザの起動、拡張機能の接続、サイトの Allow が必要で、KuroKit がページチェックを黙ってサーバー取得へ切り替えることはありません。AI フィルタと手動ブリーフは、関連する変更テキスト/diff と条件を KuroKit 設定の AI プロバイダーへ送信することがあります。詳しくは [SECURITY.md](SECURITY.md) を参照してください。
+Web ページ（`css_scrape`）のチェックは、拡張機能によってユーザーのブラウザ内で実行され、ブラウザ既存の session を使用します。パスワードとサイトの session cookie はブラウザ内に留まり、KuroKit には送信されません。監視対象領域の HTML/テキストとチェック用 metadata は KuroKit に送信されます。RSS、official API、custom JSON は KuroKit のサーバーが取得します。custom JSON（`user_api`）は認証情報をチャットや MCP 経由で渡せないため Dashboard のみで設定し、資格情報はサーバー側の service-role 専用テーブルに保存されます（at-rest カラム暗号化は未適用）。ページチェックにはブラウザの起動、拡張機能の接続、サイトの Allow が必要で、KuroKit がページチェックを黙ってサーバー取得へ切り替えることはありません。AI フィルタ、キーワード同義語 AI、手動ブリーフ、スケジュール watchlist digest ブリーフは関連する変更テキスト/diff と条件を KuroKit 設定の AI プロバイダーへ送信することがあります。CSV export は Dashboard のみで、agent は `getEvents`／`getHistoricalDiff` から自分で整形します。詳しくは [SECURITY.md](SECURITY.md) を参照してください。
 
-Topic は、トピック watchlist と各ソース 1 つのモニターを作成するガイド付きの複数ソースフローです。関連する MCP ツールには `createTopic`、`getTopicSummary`、`listWatchlists`、`getEvents({ watchlistId })` があります。Topic レベルの通知やスケジュールされたダイジェストは追加しません。
+Topic は、トピック watchlist と各ソース 1 つのモニターを作成するガイド付きの複数ソースフローです。関連する MCP ツールには `createTopic`、`getTopicSummary`、`listWatchlists`、`getEvents({ watchlistId })` があります。Topic はイベント単位のトピック通知や webhook digest を追加しません。スケジュール watchlist digest は別途オプトインの定期 Email/Telegram レポート（`scheduleWatchlistDigest`、履歴は `listWatchlistDigests`）で、通知グループではありません。
+
+チェック、logs、イベント、レポート：`checkNow` は 1 つの monitor を即時チェックします。`getMonitorLogs` は health、usage、最近の logs と件数を返します（変化のない全チェックは保存しません）。`triageEvents` は seen／flagged／hidden を設定します。`batchMonitorAction`／`batchWatchlistAction` は最大 50 件の一括操作（watchlist 削除は `confirm:true`、monitors は残ります）。`updateMonitorSource` は css_scrape／rss／official_api の設定を変更し（source_type は変更不可、対象変更で baseline 再作成）、`testMonitorConfig` は公開ページ selector のみプレビューします（own-login／live_tab／`visual://` は `browser_required`）。`user_api` と CSV export は Dashboard のみです。
 
 ## サンプル
 

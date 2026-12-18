@@ -11,6 +11,9 @@ Edge 拡張機能: https://microsoftedge.microsoft.com/addons/detail/kurokit-web
 ## エンドポイント
 
 - MCP URL: https://mcp.kurokit.com/mcp
+- 読み取り専用オプション：Dashboard で読み取り専用 token を作成できます。OAuth では `scope=mcp:read` を要求できます。読み取り専用 token は `listMonitors`、`getEvents`、`getMonitorLogs`、`getHistoricalDiff`、`listWatchlistDigests`、`testMonitorConfig`、`suggestSelector` などの読み取りツールのみ呼べ、書き込みツールは `read_only_token` を返します。scope claim のない旧 token はフルアクセスのままです。
+- MCP は KuroKit だけのものではありません。他の変更監視ツールも MCP や AI/API 連携を提供しています。監視モデル、対応ソース、構造化イベント出力を比較してください。
+- 静的な読み取り専用 MCP prompts（company_watchlist、sec_filings、industry_announcements、watchlist_digest_schedule、on_demand_watchlist_summary、monitor_health_triage、rank_list_position、color_state_watch）と resources（kurokit://docs/overview、quickstart、agent-playbook、tool-reference、security）がワークフローを案内します。アカウントデータを含まず、状態を変更せず、ツール呼び出し枠も消費しません。
 - トランスポート: Streamable HTTP
 - 認証: Authorization: Bearer <access_token>
 
@@ -49,11 +52,13 @@ KuroKit は、検索結果・マーケットプレイス・投稿フィードな
 ウォッチリストは、企業・トピック・製品・人物などの単位でモニターをまとめるリサーチ用コレクションです。多対多で、1 つのモニターを複数のウォッチリストに入れられます。
 
 - ウォッチリストは通知グループではありません。配信は groupNo（1〜5）とモニターごとのチャンネルで管理します。
-- ツール: listWatchlists、createWatchlist、updateWatchlist、setWatchlistMonitors、createTopic、getTopicSummary。
+- ツール: listWatchlists、createWatchlist、updateWatchlist、setWatchlistMonitors、batchWatchlistAction、scheduleWatchlistDigest、listWatchlistDigests、createTopic、getTopicSummary。
 - createTopic はトピックのウォッチリストと各ソースのモニターを一度に作成します。getTopicSummary はトピックのメタデータ、稼働中モニターのヘルス、保存/下書きメンバー、最近のイベント、ステータス件数、keywordCounts の合計を返します。
 - トピックのタイムラインは getEvents({ watchlistId }) で取得します。
 - updateWatchlist({ markReviewed: true }) で last_reviewed_at を更新すると、それ以降のイベントが New になります。
-- Dashboard の手動ブリーフは MCP ツールではなく、通知も送りません。要約は getEvents を自モデルで処理してください。
+- Dashboard の手動ブリーフは MCP ツールではなく、通知も送りません。即時要約が必要なら getEvents を自モデルで処理してください。スケジュール watchlist digest はオプトインで、`scheduleWatchlistDigest` が日次／週次 UTC の Email/Telegram レポートを設定し、cron が前回送信（または前回レビュー／7 日）以降のイベントからブリーフを生成します。履歴は `listWatchlistDigests` で読めます。イベント単位のトピック通知、通知グループ、webhook ではありません。
+- チェックと logs：`checkNow` は Dashboard の即時チェック経路を使います。`getMonitorLogs` は health、usage、最近の logs と件数を返します（変化のない全チェックは保存しません）。`triageEvents` は seen／flagged／hidden を設定します（既定で hidden を除外、includeHidden=true で含む）。`batchMonitorAction` は最大 50 モニターの pause／resume／soft delete／restore／update を行います。
+- ソースと selector：`updateMonitorSource` は css_scrape の URL／selector／renderMode／live-tab／pickMode、rss の feedUrl、official_api の設定を変更します（source_type は変更不可、対象変更で baseline 再作成）。`testMonitorConfig` は公開 selector のみプレビューし、own-login／live_tab／visual:// は browser_required を返します。`user_api` と CSV export は Dashboard のみ、color watchMode は MCP の css_scrape で selector + pickMode color または visual:// box により利用できます。
 - 追加できるのは稼働中のモニターのみです。保存済みモニターは先に復元してください。
 
 ガイド: https://kurokit.com/answers/organize-monitors-into-watchlists
@@ -66,7 +71,7 @@ KuroKit は、検索結果・マーケットプレイス・投稿フィードな
 - MCP: createTopic はトピックのウォッチリストとモニターを一度に作成します。getTopicSummary はトピックのメタデータ、稼働中モニターのヘルス、保存/下書きメンバー、最近のイベント、ステータス件数、keywordCounts の合計を返します。
 - 共通のトピック条件: 名前、説明、キーワード、除外キーワード、keywordMatch。
 - 各ソースは 1 つのモニターになります。Free/Lite の live/saved 上限が適用されます。overLimitMode: "draft" は余剰ソースを Saved に保存し、下書きは復元するまで実行されません。
-- トピック自体は通知を送りません。トピック単位の digest や定期的な自動ブリーフもありません。配信は各モニターと通知グループのままです。
+- トピック自体はイベント単位の通知を送りません。配信は各モニターと通知グループのままです。スケジュール watchlist digest は別途オプトインの定期 Email/Telegram レポート（日次／週次 UTC、履歴保存）で、イベント単位のトピック通知ではありません。
 - トピックを削除してもウォッチリストだけが削除され、モニターは残ります。
 - 保存/下書きモニターは復元するまでトピックのタイムラインに含まれません。
 - 公開共有リンク、トピック横断分析、重複排除、カバレッジスコアはありません。
@@ -76,7 +81,7 @@ KuroKit は、検索結果・マーケットプレイス・投稿フィードな
 - Web ページ（`css_scrape`）のチェックは、拡張機能によってユーザーのブラウザ内で実行され、ブラウザ既存の session を使用します。パスワードと session cookie はブラウザ内に留まり、KuroKit には送信されません。MCP はユーザーのブラウザ session で取得できません。拡張機能は監視対象領域の HTML/テキストとチェック用 metadata を KuroKit に送信します。
 - ブラウザが起動し、拡張機能が接続され、サイトが Allow されている必要があります。ブラウザが閉じている/スリープ中、または権限が取り消された場合、ページチェックは停止し、stale / 要注意の状態になることがあります。KuroKit がページソースを黙ってサーバー取得へ切り替えることはありません。
 - RSS、official API、custom JSON（`user_api`）は KuroKit のサーバーが取得します。`user_api` の資格情報はサーバー側の service-role 専用テーブルに保存されます（at-rest のカラム暗号化は適用されていません）。
-- AI の意味/トピックフィルタと手動ブリーフは、関連する変更テキスト/diff と条件を KuroKit が設定した AI プロバイダーへ送信します。数値チェック、および同義語 AI をオフにしたキーワードチェックは LLM を呼びませんが、キーワードの同義語 AI とトピック AI は LLM を呼ぶことがあります。
+- AI の意味/トピックフィルタ、キーワード同義語 AI、手動ブリーフ、スケジュール watchlist digest ブリーフは関連する変更テキスト/diff と条件を KuroKit 設定の AI プロバイダーへ送信します。数値チェックと同義語 AI をオフにしたキーワードチェックは LLM を呼びませんが、キーワード同義語 AI とトピック AI は呼ぶことがあります。
 - KuroKit はイベント、diff、hash、サニタイズ済み baseline/状態サマリー、metadata を保存し、ページ全体の HTML アーカイブやスクリーンショット画像は保存しません。
 
 ## Selector レスキュー

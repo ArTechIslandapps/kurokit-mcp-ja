@@ -36,7 +36,15 @@ KuroKit のために Web ページを開くのが拡張機能です。すでに�
 
 ## token はどこで取得しますか？
 
-https://kurokit.com/dashboard/mcp を開き、**Create token** をクリックします。token は AI アプリの MCP 設定に貼り付け、チャットには貼り付けないでください。
+https://kurokit.com/dashboard/mcp を開き、**Create token** または **Create read-only token** をクリックします。読み取り専用 token（scope `mcp:read`）は `listMonitors`、`getEvents`、`getMonitorLogs`、`testMonitorConfig` などの読み取りツールのみ呼べ、作成、編集、即時チェック、一括操作、予約、削除はできません。token は AI アプリの MCP 設定に貼り付け、チャットには貼り付けないでください。scope claim のない旧 token はフルアクセスのままです。
+
+## MCP は KuroKit だけのものですか？
+
+いいえ。Visualping、Distill.io、ChangeTower、PageCrawl.io、Wachete、changedetection.io も MCP または AI/API 連携を公開しています。各社の現在のプランと範囲を確認してください。KuroKit の重点はカスタム変更モニターの作成・管理と構造化イベントの取得であり、MCP の独占ではありません。
+
+## MCP には prompts と resources がありますか？
+
+はい。サーバーは標準の MCP prompts/resources メソッドで静的な読み取り専用 prompts（company_watchlist、sec_filings、industry_announcements、watchlist_digest_schedule、on_demand_watchlist_summary、monitor_health_triage、rank_list_position、color_state_watch）と resources（kurokit://docs/overview、kurokit://docs/quickstart、kurokit://docs/agent-playbook、kurokit://docs/tool-reference、kurokit://docs/security）を公開しています。ワークフローと安全のガイダンスのみを提供し、アカウントデータを含まず、監視や設定を変更しません。
 
 ## `https://kurokit.com/oauth/authorize` が単独で機能しないのはなぜですか？
 
@@ -58,7 +66,19 @@ KuroKit はモニターのルールで検証したうえで、一意に一致し
 
 ## KuroKit はパスワードや cookie をサーバーへ送信しますか？
 
-Web ページのチェックでは送信しません。拡張機能はブラウザ既存の session を使用し、サイトのパスワードや session cookie を KuroKit へ送りません。監視対象領域の HTML/テキストとチェック用 metadata は KuroKit へ送信します。RSS、official API、custom JSON（`user_api`）は KuroKit サーバーが取得します。`user_api` のリクエスト資格情報はサーバー側の service-role 専用テーブルに保存されます（at-rest のカラム暗号化は未適用）。AI フィルタを有効にするか手動ブリーフを生成すると、関連する変更テキスト/diff と条件が KuroKit 設定の AI プロバイダーへ送信されます。数値チェックと同義語 AI をオフにしたキーワードチェックは LLM を呼びません。
+Web ページのチェックでは送信しません。拡張機能はブラウザ既存の session を使用し、サイトのパスワードや session cookie を KuroKit へ送りません。監視対象領域の HTML/テキストとチェック用 metadata は KuroKit へ送信します。RSS、official API、custom JSON（`user_api`）は KuroKit サーバーが取得します。`user_api` は Dashboard のみで設定し、リクエスト資格情報はサーバー側の service-role 専用テーブルに保存されます（at-rest のカラム暗号化は未適用）。AI フィルタ／同義語 AI を有効にするか、手動ブリーフまたはスケジュール watchlist digest ブリーフを生成すると、関連する変更テキスト/diff と条件が KuroKit 設定の AI プロバイダーへ送信されます。数値チェックと同義語 AI をオフにしたキーワードチェックは LLM を呼びません。
+
+## アシスタントは monitor を即時チェックしたり logs を読めますか？
+
+はい。`checkNow` は Dashboard の Check now と同じ即時チェック経路を使います（Web ページは拡張機能キュー、サーバー取得ソースは即時取得）。`getMonitorLogs` は monitor の health、期間 usage、最近の monitor_logs と件数を返します。KuroKit は変化のない全チェックを保存しません。`triageEvents` は seen／flagged／hidden を設定し、既定のイベント取得では hidden を除外します（`includeHidden=true` で含む）。
+
+## watchlist レポートを予約できますか？
+
+はい、オプトインです。`scheduleWatchlistDigest` が 1 つの watchlist に日次／週次 UTC の Email/Telegram ダイジェストを設定し、cron が前回送信（または前回レビュー／7 日）以降のイベントからブリーフを生成します。履歴は `listWatchlistDigests` が返します。イベント単位のトピック通知、通知グループ、webhook 配信ではなく、Dashboard の手動ブリーフは別操作です。
+
+## MCP でカラーモニターや custom JSON を使えますか？
+
+カラー／状態モードは Web ページ（`css_scrape`）の monitor で selector と `pickMode: "color"` または `visual://` box を使う形で MCP から利用できます（`visual://` 座標は Dashboard picker が最も簡単）。Custom JSON（`user_api`）は認証情報をチャットや MCP 経由で渡せないため Dashboard のみです。CSV export も Dashboard のみで、agent は `getEvents`／`getHistoricalDiff` から自分で整形します。
 
 ## サポートはどこで受けられますか？
 
