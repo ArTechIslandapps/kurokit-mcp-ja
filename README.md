@@ -34,7 +34,7 @@ KuroKit が掲載されていない場合は、カスタムのリモート MCP �
 - URL: `https://mcp.kurokit.com/mcp`
 - 認証: `Authorization: Bearer <your KuroKit token>`
 
-token は https://kurokit.com/dashboard/mcp で作成します。アプリの MCP 設定に貼り付け、チャットには貼り付けないでください。読み取り専用 token（scope `mcp:read`）も作成できます。読み取り専用 token は `listMonitors`、`getEvents`、`getMonitorLogs`、`testMonitorConfig` などの読み取りツールのみ呼べ、作成、編集、即時チェック、一括操作、予約、削除はできません。OAuth クライアントは `scope=mcp:read` を要求できます。scope claim のない旧 token はフルアクセスのままです。  MCP は KuroKit だけのものではありません。他の変更監視ツールも MCP や AI/API 連携を提供しています。監視モデル、対応ソース、構造化イベント出力を比較してください。静的で読み取り専用の MCP prompts と resources もワークフローの案内として利用できます。
+token は https://kurokit.com/dashboard/mcp で作成します。アプリの MCP 設定に貼り付け、チャットには貼り付けないでください。読み取り専用 token（scope `mcp:read`）も作成できます。読み取り専用 token はアカウント全体に適用され（単一の watchlist や通知グループに限定できません）、`listMonitors`、`getEvents`、`getMonitorLogs`、`testMonitorConfig` などの読み取りツールのみ呼べ、作成、編集、即時チェック、一括操作、予約、削除はできません。OAuth クライアントは `scope=mcp:read` を要求できます。scope claim のない旧 token はフルアクセスのままです。  MCP は KuroKit だけのものではありません。他の変更監視ツールも MCP や AI/API 連携を提供しています。監視モデル、対応ソース、構造化イベント出力を比較してください。静的で読み取り専用の MCP prompts と resources もワークフローの案内として利用できます。
 
 ほとんどのアプリは token か OAuth サインインのどちらかが必要で、両方は不要です。アプリがアドレスバーに `?client_id=` を含むサインインページを開いた場合は、そこで承認してください。`https://kurokit.com/oauth/authorize` を単独で開かないでください。これは MCP アプリが開いたときだけ機能します。
 
@@ -68,7 +68,7 @@ KuroKit は高信頼の selector レスキューを試みることがありま�
 
 ### データフローとプライバシー
 
-Web ページ（`css_scrape`）のチェックは、拡張機能によってユーザーのブラウザ内で実行され、ブラウザ既存の session を使用します。パスワードとサイトの session cookie はブラウザ内に留まり、KuroKit には送信されません。監視対象領域の HTML/テキストとチェック用 metadata は KuroKit に送信されます。RSS、official API、custom JSON は KuroKit のサーバーが取得します。custom JSON（`user_api`）は認証情報をチャットや MCP 経由で渡せないため Dashboard のみで設定し、資格情報はサーバー側の service-role 専用テーブルに保存されます（at-rest カラム暗号化は未適用）。ページチェックにはブラウザの起動、拡張機能の接続、サイトの Allow が必要で、KuroKit がページチェックを黙ってサーバー取得へ切り替えることはありません。AI フィルタ、キーワード同義語 AI、手動ブリーフ、スケジュール watchlist digest ブリーフは関連する変更テキスト/diff と条件を KuroKit 設定の AI プロバイダーへ送信することがあります。CSV export は Dashboard のみで、agent は `getEvents`／`getHistoricalDiff` から自分で整形します。詳しくは [SECURITY.md](SECURITY.md) を参照してください。
+Web ページ（`css_scrape`）のチェックは、拡張機能によってユーザーのブラウザ内で実行され、ブラウザ既存の session を使用します。パスワードとサイトの session cookie はブラウザ内に留まり、KuroKit には送信されません。監視対象領域の HTML/テキストとチェック用 metadata は KuroKit に送信されます。RSS、official API、custom JSON は KuroKit のサーバーが取得します。custom JSON（`user_api`）は認証情報をチャットや MCP 経由で渡せないため Dashboard のみで設定し、資格情報はサーバー側の service-role 専用テーブルに保存されます（at-rest カラム暗号化は未適用）。ページチェックにはブラウザの起動、拡張機能の接続、サイトの Allow が必要で、KuroKit がページチェックを黙ってサーバー取得へ切り替えることはありません。ブラウザを再度開き、拡張機能が Connected でサイトが Allowed の状態になると、次の成功したチェックは現在のページを最後に保存された baseline と比較し、それまでの正味の変更を報告します。停止中の途中の変更は再構成されません。AI フィルタ、キーワード同義語 AI、手動ブリーフ、スケジュール watchlist digest ブリーフは関連する変更テキスト/diff と条件を KuroKit 設定の AI プロバイダーへ送信することがあります。CSV export は Dashboard のみで、agent は `getEvents`／`getHistoricalDiff` から自分で整形します。詳しくは [SECURITY.md](SECURITY.md) を参照してください。
 
 Topic は、トピック watchlist と各ソース 1 つのモニターを作成するガイド付きの複数ソースフローです。関連する MCP ツールには `createTopic`、`getTopicSummary`、`listWatchlists`、`getEvents({ watchlistId })` があります。Topic はイベント単位のトピック通知や webhook digest を追加しません。スケジュール watchlist digest は別途オプトインの定期 Email/Telegram レポート（`scheduleWatchlistDigest`、履歴は `listWatchlistDigests`）で、通知グループではありません。
 
@@ -94,7 +94,7 @@ https://kurokit.com/dashboard/mcp で新しい token を作成し、アプリの
 「Add custom」または「manual remote server」を選択し、小文字の `https://mcp.kurokit.com/mcp` を使用してください。
 
 **モニターの Last check が空のまま。**
-監視対象のページを開き、そのタブで KuroKit 拡張機能のアイコンをクリックし、This site が Allowed になっていることを確認してください。ブラウザは開いたままにする必要があります。
+監視対象のページを開き、そのタブで KuroKit 拡張機能のアイコンをクリックし、This site が Allowed になっていることを確認してください。ブラウザは開いたままにする必要があります。ブラウザを閉じたりコンピューターがスリープしたりするとチェックは停止します。再度開いて拡張機能が Connected、サイトが Allowed の状態になると、次の成功したチェックは最後に保存された baseline と比較して正味の変更を報告します（途中のすべての変更は再構成されません）。RSS と公式 API のモニターはサーバー側で継続します。
 
 **最初のチェックでイベントが表示されない。**
 これは正常です。最初のチェックではスナップショットを保存します。2 回目のチェックで変更が見つかります。

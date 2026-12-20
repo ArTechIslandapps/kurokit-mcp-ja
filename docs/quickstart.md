@@ -103,7 +103,7 @@ Create a KuroKit webpage monitor.
 I will allow this site in the browser extension and keep the browser open.
 ```
 
-アシスタントがページの適切な部分を特定できない場合は、KuroKit ダッシュボードのクリック選択ツールを使用してください。
+アシスタントがページの適切な部分を特定できない場合は、`requestSelectorPick` を呼び出してもらい、KuroKit 拡張機能がインストールされ Connected の状態のブラウザで返された選択リンクを開き、サイトを許可して監視領域をクリックします。その後、アシスタントに `getSelectorPickResult` を呼び出してもらってください。KuroKit ダッシュボードのクリック選択ツールもフォールバックとして利用できます。
 
 ## 7. 変更をワークフローに送る（任意）
 

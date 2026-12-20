@@ -28,15 +28,19 @@ KuroKit のために Web ページを開くのが拡張機能です。すでに�
 
 ## ログインが必要なページを監視できますか？
 
-はい。ブラウザ拡張機能（Chrome または Edge）がインストールされ、サイトが許可され、すでにサインインしていれば可能です。KuroKit はユーザーのブラウザセッションを使用します。AI アプリがパスワードや cookie を受け取ることはありません。
+はい。ブラウザ拡張機能（Chrome または Edge）がインストールされ、サイトが許可され、すでにサインインしていれば可能です。KuroKit はユーザーのブラウザセッションを使用します。AI アプリがパスワードや cookie を受け取ることはありません。KuroKit はログイン、MFA、CAPTCHA、ペイウォール、bot 対策を回避しません。session が切れた場合や CAPTCHA／チャレンジが表示された場合は、ページを開いて再ログインまたはチャレンジを完了し、Check now を実行してください。
 
 ## JavaScript を多用するページを監視できますか？
 
 はい。そのページがブラウザで開かれている場合に可能です。ブラウザは起動したままにしてください。
 
+## ブラウザを閉じた場合やコンピューターがスリープした場合はどうなりますか？
+
+ブラウザが閉じている／スリープ中、またはサイト権限が取り消されると、Web ページ（`css_scrape`）のチェックは停止します。KuroKit が黙ってサーバー取得に切り替えることはありません。ブラウザを再度開き、拡張機能が Connected、サイトが Allowed の状態になると、次の成功したチェックは現在のページを最後に保存された baseline と比較し、それまでの正味の変更を報告します。停止中の途中の変更は再構成されないため、変更後に元へ戻ったページでは通知されません。RSS と公式 API の監視はサーバー取得で、ブラウザなしでも継続します。再開後すぐ確認するには Check now を実行してください。
+
 ## token はどこで取得しますか？
 
-https://kurokit.com/dashboard/mcp を開き、**Create token** または **Create read-only token** をクリックします。読み取り専用 token（scope `mcp:read`）は `listMonitors`、`getEvents`、`getMonitorLogs`、`testMonitorConfig` などの読み取りツールのみ呼べ、作成、編集、即時チェック、一括操作、予約、削除はできません。token は AI アプリの MCP 設定に貼り付け、チャットには貼り付けないでください。scope claim のない旧 token はフルアクセスのままです。
+https://kurokit.com/dashboard/mcp を開き、**Create token** または **Create read-only token** をクリックします。読み取り専用 token（scope `mcp:read`）はアカウント全体に適用され、`listMonitors`、`getEvents`、`getMonitorLogs`、`testMonitorConfig` などの読み取りツールをアカウント内の monitors、events、watchlist digests に対して呼べますが、作成、編集、即時チェック、一括操作、予約、削除はできません。単一の watchlist や通知グループに限定できず、書き込みツールはクォータ消費前に `read_only_token` を返します。token は AI アプリの MCP 設定に貼り付け、チャットには貼り付けないでください。scope claim のない旧 token はフルアクセスのままです。
 
 ## MCP は KuroKit だけのものですか？
 
@@ -79,6 +83,18 @@ Web ページのチェックでは送信しません。拡張機能はブラウ�
 ## MCP でカラーモニターや custom JSON を使えますか？
 
 カラー／状態モードは Web ページ（`css_scrape`）の monitor で selector と `pickMode: "color"` または `visual://` box を使う形で MCP から利用できます（`visual://` 座標は Dashboard picker が最も簡単）。Custom JSON（`user_api`）は認証情報をチャットや MCP 経由で渡せないため Dashboard のみです。CSV export も Dashboard のみで、agent は `getEvents`／`getHistoricalDiff` から自分で整形します。
+
+## KuroKit は変更履歴を保存しますか？
+
+はい、イベント履歴として保存します。`getHistoricalDiff` は 1 つの monitor について最大約 180 日分の構造化履歴を返します（既定は 180 日前以降）。KuroKit は変更イベント、diff、hash、サニタイズ済み baseline／状態サマリー、metadata を保存しますが、変化のないすべてのチェック行は保存しません。そのため履歴はイベントベースで、完全なチェックごとの時系列ではありません。すべてのチェック値、ページ全体のスナップショット、長期の法的保持が必要な場合は、専用のログ、視覚 diff、アーカイブツールを使用してください。
+
+## KuroKit には AI 要約や重要度スコアがありますか？
+
+イベント単位の内蔵 AI 要約や 0–100 の重要度スコアはありません。`topic_ai` は変更がトピック説明に一致するかどうか、信頼度、1 行の一致理由を返します。Dashboard の手動 watchlist ブリーフとオプトインのスケジュール watchlist digest レポートは、設定済みの AI プロバイダーで 1 つの watchlist のイベントを要約します（AI が利用不可またはクォータ超過の場合は決定論的フォールバック）。接続した AI agent は `getEvents` や `getHistoricalDiff` から独自モデルでイベントを要約・分類できます。KuroKit はその結果を書き戻しません。
+
+## KuroKit をセルフホストできますか？
+
+いいえ。KuroKit はホスト型サービスです。Web アプリと MCP サーバーは KuroKit が運用し、ブラウザ拡張機能がそれらに接続します。セルフホスト版の KuroKit 配布や地域別データレジデンシーオプションは現在ありません。セルフホストやデータレジデンシーが必須要件なら、changedetection.io などのセルフホスト型監視ツールや独自スタックを選んでください。MCP と構造化イベントを備えたホスト型監視が必要なら KuroKit が適しています。
 
 ## サポートはどこで受けられますか？
 
